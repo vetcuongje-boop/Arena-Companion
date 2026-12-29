@@ -16,9 +16,6 @@ jobs:
 
       - name: Build with Theos
         uses: Randomblock1/theos-action@v1
-        with:
-          theos-version: master
-          sdk-version: iPhoneOS16.5
 
       - name: Build rootless .deb
         run: make package THEOS_PACKAGE_SCHEME=rootless
