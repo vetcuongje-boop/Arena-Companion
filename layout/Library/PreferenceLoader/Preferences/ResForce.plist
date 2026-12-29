@@ -1,0 +1,9 @@
+{
+	entry = {
+		bundle = "ResForcePrefs";
+		cell = PSLinkCell;
+		isController = YES;
+		label = "ResForce";
+		defaults = "com.resforce.tweak";
+	};
+}

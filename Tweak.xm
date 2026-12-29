@@ -1,20 +1,12 @@
 #import <UIKit/UIKit.h>
 #import <QuartzCore/QuartzCore.h>
 
-static NSString * const kResForcePrefsPath = @"/var/jb/Library/Preferences/com.resforce.tweak.plist";
-static NSString * const kResForcePrefsFallbackPath = @"/Library/Preferences/com.resforce.tweak.plist";
-
-static NSDictionary *ResForcePrefs(void) {
-    NSDictionary *prefs = [NSDictionary dictionaryWithContentsOfFile:kResForcePrefsPath];
-    if (!prefs) {
-        prefs = [NSDictionary dictionaryWithContentsOfFile:kResForcePrefsFallbackPath];
-    }
-    return prefs ?: @{};
+static id ResForcePref(NSString *key) {
+    return (__bridge_transfer id)CFPreferencesCopyAppValue((__bridge CFStringRef)key, CFSTR("com.resforce.tweak"));
 }
 
 static BOOL ResForceEnabled(void) {
-    NSDictionary *prefs = ResForcePrefs();
-    NSNumber *enabled = prefs[@"enabled"];
+    NSNumber *enabled = ResForcePref(@"enabled");
     return enabled ? enabled.boolValue : NO;
 }
 
@@ -48,8 +40,7 @@ static CGSize ResForceClampedSize(CGSize original) {
         return original;
     }
 
-    NSDictionary *prefs = ResForcePrefs();
-    NSString *preset = prefs[@"resolution"] ?: @"1080p";
+    NSString *preset = ResForcePref(@"resolution") ?: @"1080p";
     BOOL landscape = original.width >= original.height;
     CGSize target = ResForcePresetSize(preset, landscape);
 
