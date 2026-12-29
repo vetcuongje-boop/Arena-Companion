@@ -1,0 +1,9 @@
+Package: com.resforce.tweak
+Name: ResForce
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: Force app render resolution from 480p to 2K. Toggle and resolution picker in Settings.
+Maintainer: Arena
+Author: Arena
+Section: Tweaks
+Depends: ellekit, preferenceloader

@@ -1,0 +1,43 @@
+{
+	items = (
+		{
+			cell = PSGroupCell;
+			label = ResForce;
+			footerText = "Ép độ phân giải render của app từ 480p đến 2K. Chỉ giảm, không tăng. Áp dụng cho Metal drawable size.";
+		},
+		{
+			cell = PSSwitchCell;
+			default = false;
+			key = enabled;
+			label = Bật ResForce;
+			defaults = "com.resforce.tweak";
+			PostNotification = "com.resforce.tweak/prefsChanged";
+		},
+		{
+			cell = PSLinkListCell;
+			default = "1080p";
+			key = resolution;
+			label = Độ phân giải;
+			defaults = "com.resforce.tweak";
+			PostNotification = "com.resforce.tweak/prefsChanged";
+			values = (
+				"480p",
+				"720p",
+				"1080p",
+				"1440p",
+				"2k"
+			);
+			titles = (
+				"480p (854×480)",
+				"720p (1280×720)",
+				"1080p (1920×1080)",
+				"1440p (2560×1440)",
+				"2K (2560×1440)"
+			);
+		},
+		{
+			cell = PSGroupCell;
+			footerText = "Mẹo: nếu FPS không tăng, game có thể đang nghẽn CPU/chunk/entity chứ không phải GPU.";
+		}
+	);
+}

@@ -1,0 +1,11 @@
+{
+	CFBundleDevelopmentRegion = English;
+	CFBundleExecutable = ResForcePrefs;
+	CFBundleIdentifier = "com.resforce.tweak.prefs";
+	CFBundleInfoDictionaryVersion = "6.0";
+	CFBundleName = ResForcePrefs;
+	CFBundlePackageType = BNDL;
+	CFBundleShortVersionString = "1.0.0";
+	CFBundleVersion = "1.0.0";
+	NSPrincipalClass = ResForcePrefsListController;
+}
