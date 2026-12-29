@@ -10,35 +10,17 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      THEOS: ${{ github.workspace }}/theos
-
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y clang make git curl xz-utils perl python3 dpkg-dev
+      - name: Build with Theos
+        uses: Randomblock1/theos-action@v1
+        with:
+          theos-version: master
+          sdk-version: iPhoneOS16.5
 
-      - name: Install ldid
-        run: |
-          curl -fL https://github.com/ProcursusTeam/ldid/releases/download/v2.1.5-procursus8/ldid_linux_x86_64 -o ldid
-          sudo install -m 0755 ldid /usr/local/bin/ldid
-
-      - name: Checkout Theos
-        run: git clone --recursive https://github.com/theos/theos.git "$THEOS"
-
-      - name: Checkout iOS SDK
-        run: |
-          mkdir -p "$THEOS/sdks"
-          git clone --depth 1 --filter=blob:none --sparse https://github.com/theos/sdks.git "$THEOS/sdks-repo"
-          cd "$THEOS/sdks-repo"
-          git sparse-checkout set iPhoneOS16.5.sdk
-          cp -a iPhoneOS16.5.sdk "$THEOS/sdks/"
-
-      - name: Build package
+      - name: Build rootless .deb
         run: make package THEOS_PACKAGE_SCHEME=rootless
 
       - name: Upload .deb
@@ -46,3 +28,4 @@ jobs:
         with:
           name: ResForce-deb
           path: packages/*.deb
+          if-no-files-found: error
